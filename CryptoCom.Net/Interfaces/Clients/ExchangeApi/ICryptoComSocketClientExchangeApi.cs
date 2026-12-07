@@ -30,9 +30,15 @@ namespace CryptoCom.Net.Interfaces.Clients.ExchangeApi
         /// <param name="symbol">The symbol</param>
         /// <param name="depth">The book depth, either 10 or 50</param>
         /// <param name="onMessage">The event handler for the received data</param>
+        /// <param name="updateFrequency">The update frequency, 10, 100 or 500 ms</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
-        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(string symbol, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default);
+        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(
+            string symbol,
+            int depth,
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage,
+            int? updateFrequency = null,
+            CancellationToken ct = default);
 
         /// <summary>
         /// Subscribe to order book snapshot updates
@@ -46,9 +52,15 @@ namespace CryptoCom.Net.Interfaces.Clients.ExchangeApi
         /// <param name="symbols">The symbols</param>
         /// <param name="depth">The book depth, either 10 or 50</param>
         /// <param name="onMessage">The event handler for the received data</param>
+        /// <param name="updateFrequency">The update frequency, 10, 100 or 500 ms</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
-        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(IEnumerable<string> symbols, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default);
+        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(
+            IEnumerable<string> symbols,
+            int depth,
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage,
+            int? updateFrequency = null, 
+            CancellationToken ct = default);
 
         /// <summary>
         /// Subscribe to orderbook delta updates. Initially the orderbook snapshot is pushed, after which only changes are pushed.
@@ -62,9 +74,15 @@ namespace CryptoCom.Net.Interfaces.Clients.ExchangeApi
         /// <param name="symbol">The symbol</param>
         /// <param name="depth">The book depth, either 10 or 50</param>
         /// <param name="onMessage">The event handler for the received data</param>
+        /// <param name="updateFrequency">The update frequency, 10, 100 or 500 ms</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
-        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(string symbol, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default);
+        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
+            string symbol,
+            int depth,
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage,
+            int? updateFrequency = null, 
+            CancellationToken ct = default);
 
         /// <summary>
         /// Subscribe to orderbook delta updates. Initially the orderbook snapshot is pushed, after which only changes are pushed.
@@ -78,9 +96,15 @@ namespace CryptoCom.Net.Interfaces.Clients.ExchangeApi
         /// <param name="symbols">The symbols</param>
         /// <param name="depth">The book depth, either 10 or 50</param>
         /// <param name="onMessage">The event handler for the received data</param>
+        /// <param name="updateFrequency">The update frequency, 10, 100 or 500 ms</param>
         /// <param name="ct">Cancellation token for closing this subscription</param>
         /// <returns>A stream subscription. This stream subscription can be used to be notified when the socket is disconnected/reconnected</returns>
-        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(IEnumerable<string> symbols, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default);
+        Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
+            IEnumerable<string> symbols, 
+            int depth, 
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage,
+            int? updateFrequency = null, 
+            CancellationToken ct = default);
 
         /// <summary>
         /// Subscribe to kline/candlestick updates

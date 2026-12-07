@@ -40,6 +40,7 @@ namespace CryptoCom.Net.Interfaces.Clients.ExchangeApi
         IPlaceSpotOrderSocket,
         ICancelSpotOrderSocket,
         IPlaceFuturesOrderSocket,
-        ICancelFuturesOrderSocket
+        ICancelFuturesOrderSocket,
+        ISubscribeIncrementalOrderBookSocket
     { }
 }

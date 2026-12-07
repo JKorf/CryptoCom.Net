@@ -8,6 +8,7 @@ using CryptoExchange.Net;
 using CryptoExchange.Net.Clients;
 using CryptoExchange.Net.Interfaces;
 using CryptoExchange.Net.Interfaces.Clients;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -75,6 +76,7 @@ namespace Microsoft.Extensions.DependencyInjection
             }).SetHandlerLifetime(Timeout.InfiniteTimeSpan);
             services.Add(new ServiceDescriptor(typeof(ICryptoComSocketClient), x => { return new CryptoComSocketClient(x.GetRequiredService<IOptions<CryptoComSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
+            services.AddTransient<IClientOrderBookFactory, CryptoComClientOrderBookFactory>();
             services.AddTransient<ICryptoComOrderBookFactory, CryptoComOrderBookFactory>();
             services.AddTransient<ICryptoComTrackerFactory, CryptoComTrackerFactory>();
             services.AddTransient<ITrackerFactory, CryptoComTrackerFactory>();

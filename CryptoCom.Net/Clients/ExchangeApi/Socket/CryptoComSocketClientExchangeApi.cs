@@ -90,11 +90,21 @@ namespace CryptoCom.Net.Clients.ExchangeApi
             => new CryptoComAuthenticationProvider(credentials);
 
         /// <inheritdoc />
-        public Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(string symbol, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default)
-            => SubscribeToOrderBookSnapshotUpdatesAsync([symbol], depth, onMessage, ct);
+        public Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(
+            string symbol, 
+            int depth, 
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage,
+            int? updateFrequency = null,
+            CancellationToken ct = default)
+            => SubscribeToOrderBookSnapshotUpdatesAsync([symbol], depth, onMessage, updateFrequency, ct);
 
         /// <inheritdoc />
-        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(IEnumerable<string> symbols, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default)
+        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookSnapshotUpdatesAsync(
+            IEnumerable<string> symbols,
+            int depth,
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, 
+            int? updateFrequency = null,
+            CancellationToken ct = default)
         {
             var handler = new Action<DateTime, string?, int, CryptoComSubscriptionEvent<CryptoComOrderBookUpdateInt[]>>((receiveTime, originalData, invocations, data) =>
             {
@@ -112,16 +122,29 @@ namespace CryptoCom.Net.Clients.ExchangeApi
             });
 
             var topics = symbols.Select(x => $"{x}.{depth}").ToArray();
-            var subscription = new CryptoComSubscription<CryptoComOrderBookUpdateInt[]>(_logger, this, "book", null, topics, symbols?.ToArray(), handler, false);
+            var subscription = new CryptoComSubscription<CryptoComOrderBookUpdateInt[]>(_logger, this, "book", null, topics, symbols?.ToArray(), handler, false
+                , new Dictionary<string, object> {
+                    { "book_update_frequency", updateFrequency ?? 100 },
+                });
             return await SubscribeAsync(BaseAddress.AppendPath("exchange/v1/market"), subscription, ct).ConfigureAwait(false);
         }
 
         /// <inheritdoc />
-        public Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(string symbol, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default)
-            => SubscribeToOrderBookUpdatesAsync([symbol], depth, onMessage, ct);
+        public Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
+            string symbol,
+            int depth,
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage,
+            int? updateFrequency = null,
+            CancellationToken ct = default)
+            => SubscribeToOrderBookUpdatesAsync([symbol], depth, onMessage, updateFrequency, ct);
 
         /// <inheritdoc />
-        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(IEnumerable<string> symbols, int depth, Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, CancellationToken ct = default)
+        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(
+            IEnumerable<string> symbols, 
+            int depth, 
+            Action<DataEvent<CryptoComOrderBookUpdate>> onMessage, 
+            int? updateFrequency = null,
+            CancellationToken ct = default)
         {
             var handler = new Action<DateTime, string?, int, CryptoComSubscriptionEvent<CryptoComOrderBookUpdateInt[]>>((receiveTime, originalData, invocations, data) =>
             {
@@ -148,7 +171,10 @@ namespace CryptoCom.Net.Clients.ExchangeApi
 
             var topics = symbols.Select(x => $"{x}.{depth}").ToArray();
             var subscription = new CryptoComSubscription<CryptoComOrderBookUpdateInt[]>(_logger, this, "book", "book.update", topics, symbols?.ToArray(), handler,
-                false, new Dictionary<string, object> { { "book_subscription_type", "SNAPSHOT_AND_UPDATE" } });
+                false, new Dictionary<string, object> {
+                    { "book_subscription_type", "SNAPSHOT_AND_UPDATE" },
+                    { "book_update_frequency", updateFrequency ?? 100 },
+                });
             return await SubscribeAsync(BaseAddress.AppendPath("exchange/v1/market"), subscription, ct).ConfigureAwait(false);
         }
 
