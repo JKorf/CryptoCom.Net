@@ -214,6 +214,12 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 4.10.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added updateFrequency parameter to SubscribeToOrderBookSnapshotUpdatesAsync and SubscribeToOrderBookUpdatesAsync
+    * Added Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementation
+    * Added CryptoComClientOrderBookFactory and IClientOrderBookFactory DI service
+
 * Version 4.9.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Fixed websocket message routing issue when using both snapshot and incremental order book subscription
