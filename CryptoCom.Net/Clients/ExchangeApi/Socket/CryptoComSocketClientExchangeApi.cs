@@ -37,7 +37,7 @@ namespace CryptoCom.Net.Clients.ExchangeApi
     internal partial class CryptoComSocketClientExchangeApi : SocketApiClient<CryptoComEnvironment, CryptoComAuthenticationProvider, CryptoComCredentials>, ICryptoComSocketClientExchangeApi
     {
         #region fields
-        private readonly CryptoComSocketClientExchangeSharedApi _sharedApi;
+        private readonly Lazy<CryptoComSocketClientExchangeSharedApi> _sharedApi;
         protected override ErrorMapping ErrorMapping => CryptoComErrors.Errors;
 
         #endregion
@@ -50,7 +50,7 @@ namespace CryptoCom.Net.Clients.ExchangeApi
         internal CryptoComSocketClientExchangeApi(ILoggerFactory? loggerFactory, CryptoComSocketOptions options) :
             base(loggerFactory, CryptoComExchange.Metadata.Id, options.Environment.SocketClientAddress!, options, options.ExchangeOptions)
         {
-            _sharedApi = new CryptoComSocketClientExchangeSharedApi(this);
+            _sharedApi = new(() => new CryptoComSocketClientExchangeSharedApi(this));
 
             MessageSendSizeLimit = 4000;
             RateLimiter = CryptoComExchange.RateLimiter.Socket;
@@ -851,9 +851,9 @@ namespace CryptoCom.Net.Clients.ExchangeApi
         #endregion
 
         /// <inheritdoc />
-        public ICryptoComSocketClientExchangeApiShared SharedClient => _sharedApi;
+        public ICryptoComSocketClientExchangeApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ICryptoComSocketClientExchangeSharedApi SharedApi => _sharedApi;
+        public ICryptoComSocketClientExchangeSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
